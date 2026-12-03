@@ -190,7 +190,7 @@ $('#mute').onclick = () => { muted=!muted; $('#mute').textContent = muted?'♪ O
 // ---------------- leaderboard (shared db if available, else this device)
 let db=null, uid=null, owner=false, canWrite=true, shared=[], mine=[], dbReady=false, boardMsg='';
 // Google Sheet (Apps Script) dipakai saat game dibuka di luar Claude, mis. GitHub Pages
-const SHEET_URL='TEMPEL_URL_APPS_SCRIPT_DI_SINI'; // URL aplikasi web (berakhiran /exec)
+const SHEET_URL='https://script.google.com/macros/s/AKfycbyj3N9yZ-J8cIVKjkj61INLaDb5PVHXEhv2KdvAwT5sTTiAtv8kp0EfR7Ky0kbCT90e/exec'; // URL aplikasi web (berakhiran /exec)
 let sheetOn=false;
 async function sheetPost(o){ if(!/^https:\/\//.test(SHEET_URL)) throw new Error('URL belum diisi'); const r=await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}); const j=await r.json(); if(!j||!j.ok) throw new Error((j&&j.error)||'gagal'); return j }
 function loadSheetBoard(){ if(!/^https:\/\//.test(SHEET_URL)) return; fetch(SHEET_URL+'?board=1',{cache:'no-store'}).then(r=>r.json()).then(j=>{ if(!j||!j.ok||!Array.isArray(j.board)) throw 0;
