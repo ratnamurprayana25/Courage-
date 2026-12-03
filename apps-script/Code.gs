@@ -1,8 +1,8 @@
 /**
  * Courage — penampung data Desa Quest Arcade di Google Sheets
  * ------------------------------------------------------------
- * 1. Buat Google Sheet baru (mis. "Courage - Data").
- * 2. Di Sheet itu: Ekstensi → Apps Script. Hapus isi Code.gs, tempel seluruh file ini, simpan.
+ * 1. Buka script.google.com → Proyek baru (atau dari Sheet: Ekstensi → Apps Script).
+ * 2. Hapus isi Code.gs, tempel seluruh file ini, simpan. Data masuk ke Sheet SHEET_ID di bawah.
  * 3. Terapkan → Deployment baru → jenis: Aplikasi web
  *      Jalankan sebagai : Saya
  *      Yang memiliki akses : Siapa saja
@@ -14,6 +14,9 @@
  * Tab "Skor"     : satu baris per permainan yang selesai
  * GET ...?board=1 → papan skor (100 teratas) dalam bentuk JSON
  */
+
+// Google Sheet tujuan: "Courage - Data"
+const SHEET_ID = '1AtHUpA59Fix4LDl7vcNtBos3lIbwNwZv8cJnCdv0Cbw';
 
 const TAB_CHECKIN = 'Check-in';
 const TAB_SKOR = 'Skor';
@@ -122,7 +125,7 @@ function folder_() {
 /* ---------- bantuan ---------- */
 
 function tab_(name, head) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(name);
   if (!sh) {
     sh = ss.insertSheet(name);
